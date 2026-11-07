@@ -1,4 +1,5 @@
 import { Game, Scale, WEBGL } from "phaser";
+import { TestScene } from "./scenes/test-scene/test-scene.ts";
 type GameConfig = Phaser.Types.Core.GameConfig;
 
 //  Find out more information about the Game Config at:
@@ -13,7 +14,7 @@ const config: GameConfig = {
     mode: Scale.RESIZE,
     autoCenter: Scale.CENTER_BOTH,
   },
-  scene: [],
+  scene: [TestScene],
   physics: {
     default: "arcade",
     arcade: {
