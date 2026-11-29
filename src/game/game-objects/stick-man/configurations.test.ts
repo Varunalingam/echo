@@ -99,11 +99,20 @@ describe("stick-man configurations", () => {
   });
 
   describe("playerMovement", () => {
-    const allActions = Object.values(StickManAction);
+    const directionalActions = [
+      StickManAction.Walk,
+      StickManAction.Run,
+      StickManAction.Jump,
+      StickManAction.Crouch,
+      StickManAction.ClimbL,
+      StickManAction.ClimbR,
+      StickManAction.ClimbC,
+      StickManAction.Attack,
+    ];
     const allDirections = Object.values(StickManDirection);
 
-    it("should have movement definitions for all actions and directions", () => {
-      for (const action of allActions) {
+    it("should have movement definitions for all standard directional actions and directions", () => {
+      for (const action of directionalActions) {
         expect(playerMovement[action], `Missing config for action ${action}`).toBeDefined();
         for (const direction of allDirections) {
           const moveConfig = playerMovement[action][direction];
@@ -116,6 +125,31 @@ describe("stick-man configurations", () => {
           expect(moveConfig.playerAnimation).toBeDefined();
         }
       }
+    });
+
+    it("should configure specialized movement actions (Fall, FallEnd, Angel)", () => {
+      expect(playerMovement.Fall.None).toEqual({
+        playerAnimation: StickManAnimation.Fall,
+        vX: 0,
+        vY: 1,
+      });
+
+      expect(playerMovement.FallEnd.Forward).toEqual({
+        playerAnimation: StickManAnimation.DropC,
+        vX: 0,
+        vY: 0,
+      });
+      expect(playerMovement.FallEnd.Reverse).toEqual({
+        playerAnimation: StickManAnimation.FallEnd,
+        vX: 0,
+        vY: 0,
+      });
+
+      expect(playerMovement.Angel.None).toEqual({
+        playerAnimation: StickManAnimation.Angel,
+        vX: 0,
+        vY: -1,
+      });
     });
 
     it("should configure correct horizontal velocity signs for Walk and Run", () => {

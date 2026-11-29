@@ -7,19 +7,20 @@ import { Sprite, SpriteType } from "../../utils/sprite/types.ts";
 describe("BaseScene", () => {
   describe("unit tests", () => {
     it("should instantiate BaseScene as a Phaser.Scene", () => {
-      const scene = new BaseScene([]);
+      const scene = new BaseScene([], [], 32, 10, 10);
       expect(scene).toBeInstanceOf(Phaser.Scene);
       expect(scene).toBeInstanceOf(BaseScene);
     });
 
     const createMockScene = (sprites: SpriteConfig[]) => {
-      const scene = new BaseScene(sprites);
+      const scene = new BaseScene(sprites, [], 32, 10, 10);
       const mockSpritesheet = vi.fn();
       scene.load = {
         spritesheet: mockSpritesheet,
       } as unknown as Phaser.Loader.LoaderPlugin;
       scene.input = {
         keyboard: {
+          addKey: vi.fn().mockReturnValue({ isDown: false }),
           addKeys: vi.fn().mockReturnValue({}),
           on: vi.fn(),
         },
@@ -146,7 +147,7 @@ describe("BaseScene", () => {
 
         class ConcreteScene extends BaseScene {
           constructor() {
-            super(sprites);
+            super(sprites, [], 32, 10, 10);
           }
 
           create() {
@@ -165,6 +166,9 @@ describe("BaseScene", () => {
           type: Phaser.HEADLESS,
           width: 800,
           height: 600,
+          input: {
+            keyboard: true,
+          },
           scene: ConcreteScene,
         });
       });

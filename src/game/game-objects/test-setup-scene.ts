@@ -29,7 +29,7 @@ export class TestSetupScene extends Phaser.Scene {
       Sprite.StickMan,
       spriteProperties.StickMan.frameWidth ?? 245,
       spriteProperties.StickMan.frameHeight ?? 245,
-      240,
+      300,
     );
 
     if (this.additionalSprites) {
