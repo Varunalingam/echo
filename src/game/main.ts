@@ -1,10 +1,24 @@
+/**
+ * @file Game bootstrap and Phaser configuration.
+ *
+ * Configures the WebGL renderer, responsive viewport scaling, Arcade Physics engine,
+ * initial scenes, and exports the primary `echo()` game factory function.
+ */
+
 import { Game, Scale, WEBGL } from "phaser";
 import { TestScene } from "./scenes/test-scene/test-scene.ts";
 
 type GameConfig = Phaser.Types.Core.GameConfig;
 
-//  Find out more information about the Game Config at:
-//  https://docs.phaser.io/api-documentation/typedef/types-core#gameconfig
+/**
+ * Phaser game configuration object.
+ *
+ * Configures WebGL rendering targeting `#game-container`, responsive resizing with
+ * center alignment, Arcade physics at 60 FPS with full 4-directional collision checks,
+ * and keyboard input bindings.
+ *
+ * @see {@link https://docs.phaser.io/api-documentation/typedef/types-core#gameconfig}
+ */
 const config: GameConfig = {
   type: WEBGL,
   width: 1024,
@@ -34,4 +48,9 @@ const config: GameConfig = {
   },
 };
 
+/**
+ * Factory function initializing and launching the Echo Phaser Game instance.
+ *
+ * @returns A newly instantiated {@link Phaser.Game} instance configured with {@link config}.
+ */
 export const echo: () => Game = () => new Game(config);

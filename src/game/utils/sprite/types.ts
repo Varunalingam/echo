@@ -1,4 +1,11 @@
 /**
+ * @file Sprite asset type definitions and animation interfaces.
+ *
+ * Provides type definitions and registries for sprite identifiers, asset formats,
+ * animation frames, and static or animated texture configurations.
+ */
+
+/**
  * Unique identifiers for game sprites.
  */
 export const Sprite = {
@@ -61,20 +68,31 @@ export type SpriteAnimation = {
   repeatDelay?: number;
 };
 
+/**
+ * Configuration for a single static (non-animated) sprite frame.
+ */
 export type SpriteStatic = {
+  /** The sprite key identifying the texture. */
   spriteKey: Sprite;
+  /** Zero-indexed frame number within the spritesheet. */
   frame: number;
 };
 
+/**
+ * Discriminative texture configuration defining whether a sprite/cell is animated or static.
+ */
 export type TextureConfig = {
+  /** Flag determining if the texture utilizes an animation sequence or a static frame. */
   isAnimated: boolean;
 } & (
   | {
       isAnimated: true;
+      /** Active animation descriptor when {@link isAnimated} is true. */
       animation: SpriteAnimation;
     }
   | {
       isAnimated: false;
+      /** Static frame descriptor when {@link isAnimated} is false. */
       static: SpriteStatic;
     }
 );

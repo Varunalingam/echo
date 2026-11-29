@@ -1,3 +1,10 @@
+/**
+ * @file Player entity representing an active player or an echo clone.
+ *
+ * Implements trajectory recording during user-driven play, ladder climbing and snapping mechanics,
+ * gravity management, and cyclical time-loop replay for secondary clones.
+ */
+
 import type { BaseScene } from "../../scenes/base-scene/base-scene.ts";
 import type { PhysicsPart } from "../../game-objects/physics-part/physics-part.ts";
 import { PassThroughPartType } from "../../game-objects/physics-part/types.ts";
@@ -58,6 +65,16 @@ export class Player {
   // Constructor & Lifecycle
   // ============================================================================
 
+  /**
+   * Creates a new Player instance.
+   *
+   * @param time - Initial spawn timestamp in milliseconds.
+   * @param scene - The hosting BaseScene instance.
+   * @param startX - Spawn grid X coordinate.
+   * @param startY - Spawn grid Y coordinate.
+   * @param playerSpeed - Base horizontal/vertical movement speed multiplier.
+   * @param playerGravity - Base gravity multiplier applied to Arcade physics body.
+   */
   constructor(
     time: number,
     scene: BaseScene,
@@ -102,6 +119,8 @@ export class Player {
    * Transitions this player from the active user-controlled player into an echo/secondary player.
    * Records the final idle state, snaps the player back to its spawn position,
    * resets gravity and pass-through cache, and prepares the movement queue for replay.
+   *
+   * @param time - Timestamp in milliseconds when the transition occurred.
    */
   makePlayerSecondary(time: number): void {
     this.endFrame = time;
@@ -125,6 +144,8 @@ export class Player {
   /**
    * Main per-frame update routine.
    * Routes update to active player input handling or secondary replay loop.
+   *
+   * @param time - Current time in milliseconds.
    */
   update(time: number): void {
     const isClimbTargetOverlap = this.findOverlapCallback();
@@ -144,6 +165,10 @@ export class Player {
   /**
    * Processes player inputs, checks ladder climbing conditions, updates gravity,
    * and records/applies new movement actions for the active player.
+   *
+   * @param time - Current frame timestamp in milliseconds.
+   * @param isClimbTargetOverlap - Whether player overlaps a climbable pass-through zone.
+   * @param inputAction - Current active keyboard inputs.
    */
   private updateActivePlayer(
     time: number,
@@ -172,6 +197,10 @@ export class Player {
 
   /**
    * Resolves standard ground/air movement (Jump, Run, Attack, Crouch, Walk, Left, Right) from inputs.
+   *
+   * @param inputAction - Active input flags.
+   * @param time - Current timestamp in milliseconds.
+   * @returns Resolved player movement state.
    */
   private resolveGroundMovement(inputAction: InputAction, time: number): PlayerMovement {
     const action = inputAction.JUMP
@@ -196,6 +225,9 @@ export class Player {
 
   /**
    * Resolves the desired climb direction based on vertical user inputs.
+   *
+   * @param inputAction - Active input flags.
+   * @returns Climb direction (Forward = Up, Reverse = Down, None).
    */
   private resolveClimbDirection(inputAction: InputAction): StickManDirection {
     const hasVerticalInput =
@@ -212,6 +244,8 @@ export class Player {
 
   /**
    * Records the movement to history and updates the StickMan sprite if the state changed.
+   *
+   * @param movement - New movement state to apply.
    */
   private recordAndApplyMovement(movement: PlayerMovement): void {
     const lastMovement = this.playerMovement[this.playerMovement.length - 1];
@@ -229,6 +263,9 @@ export class Player {
   /**
    * Updates replay playback for a secondary player by rotating through recorded movements
    * relative to its elapsed run timeline, executing climbing snapping and gravity management.
+   *
+   * @param time - Current frame timestamp in milliseconds.
+   * @param isClimbTargetOverlap - Whether clone currently overlaps a climbable element.
    */
   private updateReplayPlayer(time: number, isClimbTargetOverlap: boolean): void {
     const elapsedSinceEnd = time - this.endFrame;
@@ -300,6 +337,8 @@ export class Player {
 
   /**
    * Checks whether a given action is a climbing action (ClimbL, ClimbC, ClimbR).
+   *
+   * @param action - Action to test.
    */
   private isClimbingAction(action: StickManAction): boolean {
     return (
@@ -335,6 +374,8 @@ export class Player {
    * Handles collision / overlap with pass-through elements (e.g. ladders).
    * If the player is currently climbing and transitions into an adjacent ladder tile,
    * updates the pass-through reference and snaps player coordinates.
+   *
+   * @param climbTarget - Overlapped physics part representing a ladder or climbable ledge.
    */
   private handlePassThroughOverlap(climbTarget: PhysicsPart): void {
     this.lastPassThroughPart = climbTarget;
@@ -374,6 +415,8 @@ export class Player {
   /**
    * Verifies whether the player is still overlapping a passThroughPart.
    * Clears the current reference if overlap is lost, or queries passThroughGroup if unset.
+   *
+   * @returns True if currently overlapping a pass-through element, false otherwise.
    */
   private findOverlapCallback(): boolean {
     if (this.passThroughPart !== undefined) {
@@ -403,6 +446,8 @@ export class Player {
 
   /**
    * Resolves the climb animation action according to the ladder's configuration type.
+   *
+   * @returns Appropriate StickManAction for climbing (ClimbL, ClimbR, or ClimbC).
    */
   private getClimbAction(): StickManAction {
     const ladder = this.passThroughPart ?? this.lastPassThroughPart;
@@ -420,6 +465,9 @@ export class Player {
   /**
    * Determines if the player is within tolerance distance of the ladder entry point.
    * If starting to climb, snaps player position to the ladder's start position.
+   *
+   * @param climbDirection - Target climb direction.
+   * @returns True if within ladder entry bounds or already climbing.
    */
   private isWithinBounds(climbDirection: StickManDirection): boolean {
     const ladder = this.passThroughPart ?? this.lastPassThroughPart;
@@ -455,6 +503,9 @@ export class Player {
    * Checks if the player has reached the climbing end point (endUp / endDown).
    * On reaching endUp, snaps the player to targetUp (the cell reached after climbing up).
    * On reaching endDown, snaps the player to targetDown (the cell reached after climbing down).
+   *
+   * @param climbDirection - Direction the player is climbing.
+   * @returns True if climbing completed this step.
    */
   private isClimbingDone(climbDirection: StickManDirection): boolean {
     if (!this.isCurrentlyClimbing()) {

@@ -1,3 +1,11 @@
+/**
+ * @file StickMan player character sprite entity.
+ *
+ * Implements Arcade physics sprite initialization, bounding box sizing,
+ * animation creation, and state-machine transitions between locomotion, jumping, crouching,
+ * climbing, attacking, and falling states.
+ */
+
 import type { Scene } from "phaser";
 import * as Phaser from "phaser";
 import { Sprite } from "../../utils/sprite/types.ts";

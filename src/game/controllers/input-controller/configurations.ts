@@ -1,6 +1,19 @@
+/**
+ * @file Default keyboard key mappings and input configurations.
+ *
+ * Maps each {@link Input} action to physical keyboard keys (WASD, arrow keys, modifiers)
+ * and determines continuous vs single-press triggering behavior.
+ */
+
 import Phaser from "phaser";
 import type { InputConfig } from "./types.ts";
 
+/**
+ * Default keyboard binding configurations for game actions.
+ *
+ * - Directional movements (UP, DOWN, LEFT, RIGHT), CROUCH, ATTACK, and RUN are continuous.
+ * - JUMP and ACTION (echo clone spawn) are non-continuous (trigger once per press).
+ */
 export const inputConfiguration: InputConfig = {
   UP: {
     keycodes: [Phaser.Input.Keyboard.KeyCodes.W, Phaser.Input.Keyboard.KeyCodes.UP],

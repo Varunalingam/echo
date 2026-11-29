@@ -1,3 +1,10 @@
+/**
+ * @file MapCell game object representing an individual grid tile.
+ *
+ * Renders static or animated cell textures and instantiates static physics colliders
+ * and pass-through triggers according to its {@link PhysicsConfig}.
+ */
+
 import Phaser from "phaser";
 import type { PhysicsConfig } from "./types.ts";
 import type { TextureConfig } from "../../utils/sprite/types.ts";
@@ -5,10 +12,28 @@ import { BaseScene } from "../../scenes/base-scene/base-scene.ts";
 import { createSpriteAnimations } from "../../utils/sprite/functions.ts";
 import { PhysicsPart } from "../physics-part/physics-part.ts";
 
+/**
+ * Individual grid cell sprite within the level map.
+ */
 export class MapCell extends Phaser.GameObjects.Sprite {
+  /** Hosting BaseScene instance. */
   readonly scene: BaseScene;
+
+  /** Grid X coordinate. */
   private readonly cellX: number;
+
+  /** Grid Y coordinate. */
   private readonly cellY: number;
+
+  /**
+   * Instantiates a new MapCell.
+   *
+   * @param scene - The hosting BaseScene instance.
+   * @param x - Grid X position.
+   * @param y - Grid Y position.
+   * @param physicsConfig - Physics configuration declaring static colliders and pass-through triggers.
+   * @param textureConfig - Texture configuration defining static frame or animation details.
+   */
   constructor(
     scene: BaseScene,
     x: number,

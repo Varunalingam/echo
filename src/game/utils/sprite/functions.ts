@@ -1,3 +1,10 @@
+/**
+ * @file Helper functions for sprite animation creation and registration.
+ *
+ * Provides batch registration utilities mapping structured animation descriptors
+ * to Phaser's native animation manager.
+ */
+
 import { Animations, type Types } from "phaser";
 import type { SpriteAnimation } from "./types.ts";
 

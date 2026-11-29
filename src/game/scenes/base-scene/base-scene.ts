@@ -1,3 +1,10 @@
+/**
+ * @file Base Phaser Scene class.
+ *
+ * Provides lifecycle abstractions for asset preloading, keyboard input mapping
+ * via {@link InputController}, and grid map orchestration via {@link MapController}.
+ */
+
 import Phaser from "phaser";
 import type { SpriteConfig } from "./types.ts";
 import { SpriteType } from "../../utils/sprite/types.ts";
@@ -6,7 +13,8 @@ import { MapController } from "../../controllers/map-controller/map-controller.t
 import type { MapConfig } from "../../controllers/map-controller/types.ts";
 
 /**
- * Base Phaser Scene class providing asset preloading and input controller lifecycle integration.
+ * Base Phaser Scene class providing asset preloading, input controller lifecycle
+ * integration, and map tile layout management.
  */
 export class BaseScene extends Phaser.Scene {
   /** Sprite configurations registered for preloading in this scene. */
@@ -14,16 +22,18 @@ export class BaseScene extends Phaser.Scene {
 
   /** Scene input controller managing user inputs and key bindings. */
   readonly inputController = new InputController(this);
-  readonly mapController;
+
+  /** Map controller managing tile cells, static collisions, and climbable pass-through zones. */
+  readonly mapController: MapController;
 
   /**
    * Initializes a new BaseScene instance.
    *
    * @param sprites - Sprite configurations to preload during the scene lifecycle.
-   * @param mapConfig
-   * @param scale
-   * @param gridX
-   * @param gridY
+   * @param mapConfig - Array of map cell descriptors configuring the tile grid.
+   * @param scale - Pixel dimension used for grid cell width and height scaling.
+   * @param gridX - Grid width in number of cells.
+   * @param gridY - Grid height in number of cells.
    */
   constructor(
     sprites: SpriteConfig[],

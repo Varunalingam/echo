@@ -11,6 +11,9 @@ Explore the dedicated documentation guides below:
 - [**Architecture Guide (`docs/ARCHITECTURE.MD`)**](https://github.com/Varunalingam/echo/blob/main/docs/ARCHITECTURE.MD)  
   Covers the repository layout, system architecture, game lifecycle bootstrap, scene pipelines, game object modularity, and build system configuration.
 
+- [**Module & File Reference (`docs/MODULES.MD`)**](https://github.com/Varunalingam/echo/blob/main/docs/MODULES.MD)  
+  Provides a file-by-file reference detailing classes, interfaces, configuration structures, and methods across all production files.
+
 - [**Contributing Guidelines (`docs/CONTRIBUTING.MD`)**](https://github.com/Varunalingam/echo/blob/main/docs/CONTRIBUTING.MD)  
   Details development environment setup, coding conventions, testing workflows, conventional commits, issues, and PR standards.
 

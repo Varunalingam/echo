@@ -1,6 +1,17 @@
+/**
+ * @file Animation sequence descriptors and movement matrix for the StickMan entity.
+ *
+ * Maps spritesheet frame ranges to named animation states, and maps action/direction combinations
+ * to directional velocities (vX, vY), loop animations, and entry/exit transition animations.
+ */
+
 import { StickManAction, StickManAnimation, StickManDirection } from "./types.ts";
 import { Sprite, type SpriteAnimation } from "../../utils/sprite/types.ts";
 
+/**
+ * Array of sprite animation configurations for all StickMan locomotion, jumping, crouching,
+ * climbing, attacking, and falling animations.
+ */
 export const animations: SpriteAnimation[] = [
   {
     key: StickManAnimation.WalkL,
@@ -381,6 +392,13 @@ export const animations: SpriteAnimation[] = [
   },
 ];
 
+/**
+ * State and movement lookup matrix.
+ *
+ * Maps `[StickManAction][StickManDirection]` to directional velocity multipliers (`vX`, `vY`),
+ * the looping character animation (`playerAnimation`), and optional transitional animations
+ * (`startAnimation`, `endAnimation`).
+ */
 export const playerMovement: Record<
   StickManAction,
   Record<

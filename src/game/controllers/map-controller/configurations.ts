@@ -1,3 +1,10 @@
+/**
+ * @file Map texture and physics configuration registries.
+ *
+ * Defines spritesheet frames and collision geometries (full static colliders,
+ * pass-through zones, and entry/exit snap vectors) for each map cell identifier.
+ */
+
 import {
   ClimbTargetMapType,
   FloorMapType,
@@ -9,6 +16,9 @@ import { Sprite } from "../../utils/sprite/types.ts";
 
 import { PassThroughPartType, PhysicsType } from "../../game-objects/physics-part/types.ts";
 
+/**
+ * Registry defining sprite textures, animations, and frames for map cells.
+ */
 export const mapTextureConfiguration: MapTextureConfig = {
   [MapType.Floor]: {
     [FloorMapType.Concrete]: {
@@ -51,6 +61,9 @@ export const mapTextureConfiguration: MapTextureConfig = {
   },
 };
 
+/**
+ * Registry defining physics bodies, static bounding colliders, and pass-through climb triggers.
+ */
 export const mapPhysicsConfiguration: MapPhysicsConfig = {
   [MapType.Floor]: {
     [FloorMapType.Concrete]: {
