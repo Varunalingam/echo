@@ -28,7 +28,7 @@ export const Inputs: Input[] = [
 
 export type InputAction = Record<Input, boolean>;
 
-export type InputConfiguration = Record<Input, { keycodes: number[]; continuous: boolean }>;
+export type InputConfig = Record<Input, { keycodes: number[]; continuous: boolean }>;
 
 export type InputState = Record<
   Input,

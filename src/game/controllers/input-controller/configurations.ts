@@ -1,7 +1,7 @@
 import Phaser from "phaser";
-import type { InputConfiguration } from "./types.ts";
+import type { InputConfig } from "./types.ts";
 
-export const inputConfiguration: InputConfiguration = {
+export const inputConfiguration: InputConfig = {
   UP: {
     keycodes: [Phaser.Input.Keyboard.KeyCodes.W, Phaser.Input.Keyboard.KeyCodes.UP],
     continuous: true,

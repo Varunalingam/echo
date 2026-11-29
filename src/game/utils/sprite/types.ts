@@ -3,6 +3,7 @@
  */
 export const Sprite = {
   StickMan: "StickMan",
+  Map: "Map",
 } as const;
 
 export type Sprite = (typeof Sprite)[keyof typeof Sprite];
@@ -19,7 +20,7 @@ export type SpriteType = (typeof SpriteType)[keyof typeof SpriteType];
 /**
  * Asset metadata and dimensions for loading a sprite or spritesheet.
  */
-export type SpriteProperties = {
+export type SpriteProps = {
   /** The asset format type (Sprite or SpriteSheet). */
   type: SpriteType;
   /** Relative asset URL path. */
@@ -59,3 +60,21 @@ export type SpriteAnimation = {
   /** Delay in milliseconds before repeating playback. */
   repeatDelay?: number;
 };
+
+export type SpriteStatic = {
+  spriteKey: Sprite;
+  frame: number;
+};
+
+export type TextureConfig = {
+  isAnimated: boolean;
+} & (
+  | {
+      isAnimated: true;
+      animation: SpriteAnimation;
+    }
+  | {
+      isAnimated: false;
+      static: SpriteStatic;
+    }
+);

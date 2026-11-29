@@ -1,5 +1,6 @@
 import { Game, Scale, WEBGL } from "phaser";
 import { TestScene } from "./scenes/test-scene/test-scene.ts";
+
 type GameConfig = Phaser.Types.Core.GameConfig;
 
 //  Find out more information about the Game Config at:
@@ -9,7 +10,7 @@ const config: GameConfig = {
   width: 1024,
   height: 768,
   parent: "game-container",
-  backgroundColor: "#028af8",
+  backgroundColor: "#FFFFFF",
   scale: {
     mode: Scale.RESIZE,
     autoCenter: Scale.CENTER_BOTH,

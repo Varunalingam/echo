@@ -2,6 +2,8 @@ import Phaser from "phaser";
 import type { SpriteConfig } from "./types.ts";
 import { SpriteType } from "../../utils/sprite/types.ts";
 import { InputController } from "../../controllers/input-controller/input-controller.ts";
+import { MapController } from "../../controllers/map-controller/map-controller.ts";
+import type { MapConfig } from "../../controllers/map-controller/types.ts";
 
 /**
  * Base Phaser Scene class providing asset preloading and input controller lifecycle integration.
@@ -12,15 +14,27 @@ export class BaseScene extends Phaser.Scene {
 
   /** Scene input controller managing user inputs and key bindings. */
   readonly inputController = new InputController(this);
+  readonly mapController;
 
   /**
    * Initializes a new BaseScene instance.
    *
    * @param sprites - Sprite configurations to preload during the scene lifecycle.
+   * @param mapConfig
+   * @param scale
+   * @param gridX
+   * @param gridY
    */
-  constructor(sprites: SpriteConfig[]) {
+  constructor(
+    sprites: SpriteConfig[],
+    mapConfig: MapConfig[],
+    scale: number,
+    gridX: number,
+    gridY: number,
+  ) {
     super();
     this.sprites = sprites;
+    this.mapController = new MapController(this, mapConfig, scale, gridX, gridY);
   }
 
   /**
