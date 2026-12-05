@@ -147,12 +147,12 @@ export const mapPhysicsConfiguration: MapPhysicsConfig = {
               y: -0.6,
             },
             endUp: {
-              x: 0,
-              y: -1,
+              x: -0.5,
+              y: -0.75,
             },
             endDown: {
-              x: 0,
-              y: 1,
+              x: -1,
+              y: 0,
             },
           },
         },
@@ -187,12 +187,12 @@ export const mapPhysicsConfiguration: MapPhysicsConfig = {
               y: -0.6,
             },
             endUp: {
-              x: 0,
-              y: -1,
+              x: 0.5,
+              y: -0.75,
             },
             endDown: {
-              x: 0,
-              y: 1,
+              x: 1,
+              y: 0,
             },
           },
         },
