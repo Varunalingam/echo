@@ -8,11 +8,7 @@
 import { Sprite } from "../../utils/sprite/types.ts";
 import { spriteProperties } from "../../utils/sprite/configurations.ts";
 import type { SpriteConfig } from "../base-scene/types.ts";
-import {
-  ClimbTargetMapType,
-  FloorMapType,
-  type MapConfig,
-} from "../../controllers/map-controller/types.ts";
+import { type MapConfig, MapType } from "../../controllers/map-controller/types.ts";
 import { addFloorHelper } from "../../controllers/map-controller/functions.ts";
 
 /**
@@ -32,17 +28,17 @@ export const sprites: SpriteConfig[] = [
 /**
  * Grid matrix representing tile types positioned within the test scene.
  */
-const map: (FloorMapType | null)[][] = [
+const map: (MapType | null)[][] = [
   [],
-  [ClimbTargetMapType.Ladder],
-  [ClimbTargetMapType.Ladder],
-  [],
+  [MapType.LadderLeftClimbTarget],
+  [MapType.Ladder],
+  [null, null, null, null, MapType.ConcreteFloorBothClimbTarget],
   [
-    FloorMapType.Concrete,
-    ClimbTargetMapType.FloorR,
+    MapType.ConcreteFloor,
+    MapType.ConcreteFloorLeftClimbTarget,
     null,
-    ClimbTargetMapType.FloorL,
-    FloorMapType.Concrete,
+    MapType.ConcreteFloorRightClimbTarget,
+    MapType.ConcreteFloor,
   ],
 ];
 

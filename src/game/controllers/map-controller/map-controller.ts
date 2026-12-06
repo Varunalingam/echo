@@ -6,7 +6,7 @@
  */
 
 import type { BaseScene } from "../../scenes/base-scene/base-scene.ts";
-import { FloorMapType, type MapConfig, MapType } from "./types.ts";
+import { type MapConfig, MapType } from "./types.ts";
 import { mapPhysicsConfiguration, mapTextureConfiguration } from "./configurations.ts";
 import Phaser from "phaser";
 import { MapCell } from "../../game-objects/map-cell/map-cell.ts";
@@ -51,20 +51,14 @@ export class MapController {
           x: i,
           y: 0,
         },
-        mapType: MapType.Floor,
-        properties: {
-          identifier: FloorMapType.Frame,
-        },
+        mapType: MapType.OuterFrame,
       });
       this.config.push({
         gridPosition: {
           x: i,
           y: gridY,
         },
-        mapType: MapType.Floor,
-        properties: {
-          identifier: FloorMapType.Frame,
-        },
+        mapType: MapType.OuterFrame,
       });
     }
 
@@ -75,20 +69,14 @@ export class MapController {
           x: 0,
           y: i,
         },
-        mapType: MapType.Floor,
-        properties: {
-          identifier: FloorMapType.Frame,
-        },
+        mapType: MapType.OuterFrame,
       });
       this.config.push({
         gridPosition: {
           x: gridX,
           y: i,
         },
-        mapType: MapType.Floor,
-        properties: {
-          identifier: FloorMapType.Frame,
-        },
+        mapType: MapType.OuterFrame,
       });
     }
   }
@@ -100,13 +88,11 @@ export class MapController {
     this.staticGroup = this.scene.physics.add.staticGroup();
     this.passThroughGroup = this.scene.physics.add.staticGroup();
 
-    this.config.forEach(
-      ({ properties: { identifier }, gridPosition: { x, y }, mapType }: MapConfig) => {
-        const textureConfig = mapTextureConfiguration[mapType][identifier];
-        const physicsConfig = mapPhysicsConfiguration[mapType][identifier];
-        new MapCell(this.scene, x, y, physicsConfig, textureConfig);
-      },
-    );
+    this.config.forEach(({ gridPosition: { x, y }, mapType }: MapConfig) => {
+      const textureConfig = mapTextureConfiguration[mapType];
+      const physicsConfig = mapPhysicsConfiguration[mapType];
+      new MapCell(this.scene, x, y, physicsConfig, textureConfig);
+    });
   }
 
   /**

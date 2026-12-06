@@ -5,12 +5,7 @@
  * into strongly-typed {@link MapConfig} arrays.
  */
 
-import { FloorMapType, type MapConfig, MapType } from "./types.ts";
-
-/**
- * Array of floor types considered solid obstacles.
- */
-const floorTypes = [FloorMapType.Concrete, FloorMapType.Frame];
+import { type MapConfig, MapType } from "./types.ts";
 
 /**
  * Populates a {@link MapConfig} array from a 2D grid matrix of tile types.
@@ -22,24 +17,18 @@ const floorTypes = [FloorMapType.Concrete, FloorMapType.Frame];
  * @param grid - 2D matrix where each cell is a tile identifier or null for empty space.
  * @returns The mutated `mapConfig` array.
  */
-export const addFloorHelper = (
-  mapConfig: MapConfig[],
-  grid: (FloorMapType | null)[][],
-): MapConfig[] => {
+export const addFloorHelper = (mapConfig: MapConfig[], grid: (MapType | null)[][]): MapConfig[] => {
   mapConfig.push(
-    ...grid.flatMap((value, y) => {
+    ...grid.flatMap((value: (MapType | null)[], y) => {
       return value
-        .map((identifier, x): MapConfig | null => {
-          if (identifier === null) return null;
+        .map((mapType: MapType | null, x): MapConfig | null => {
+          if (mapType === null) return null;
           return {
             gridPosition: {
               x: x + 1,
               y: y + 1,
             },
-            mapType: floorTypes.includes(identifier) ? MapType.Floor : MapType.ClimbTarget,
-            properties: {
-              identifier,
-            },
+            mapType: mapType!,
           };
         })
         .filter((i) => i !== null);
